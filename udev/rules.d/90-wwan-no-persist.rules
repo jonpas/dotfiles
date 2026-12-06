@@ -1,0 +1,4 @@
+# Fibocom L830-EB LTE modem (odin) stops responding after suspend, USB reset-resume
+# then times out for ~45s and blocks all device resume (frozen screen and input).
+# Disable USB persist so the kernel drops it on resume and re-enumerates it afterwards.
+ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="2cb7", ATTR{idProduct}=="0210", ATTR{power/persist}="0"
