@@ -82,7 +82,7 @@ _Using [vim-plug](https://github.com/junegunn/vim-plug) in `.vim/plugged`._
     - samba/*(-hostname) (~VFIO/SRV)
     - sane.d/*
     - security/*
-    - ssh/* (SRV)
+    - ssh/*(-hostname)
     - udev/rules.d/* (~VFIO)
     - ufw/applications.d/*
     - fonts/*
