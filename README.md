@@ -89,6 +89,7 @@ _Using [vim-plug](https://github.com/junegunn/vim-plug) in `.vim/plugged`._
     - fstab(-hostname)
     - looking-glass.conf (VFIO)
     - mkinitcpio.conf (VFIO)
+    - sysctl.d/*(-hostname) (SRV)
 None
     - backup (BAK)
     - lib
