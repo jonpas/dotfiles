@@ -73,6 +73,7 @@ _Using [vim-plug](https://github.com/junegunn/vim-plug) in `.vim/plugged`._
     - bumblebee/* (GPU)
     - default/*(-hostname) (~VFIO)
     - dhcpcd/* (SRV)
+    - docker/*(-hostname)
     - lightdm/* (copied due to permissions)
     - modprobe.d/* (~VFIO)
     - nut(-hostname)/! (UPS) _(all permissions `root:root` or `root:nut`)_
