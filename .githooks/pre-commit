@@ -1,0 +1,3 @@
+#!/bin/sh
+command -v gitleaks >/dev/null || { echo "pre-commit: gitleaks not installed (pacman -S gitleaks)" >&2; exit 1; }
+exec gitleaks git --pre-commit --staged --redact --verbose

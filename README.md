@@ -13,6 +13,7 @@ Dotfiles for Arch Linux with i3, vim, rofi, kitty... and VFIO.
 # Download
 $ git submodule init
 $ git sumbodule update --remote
+$ git config core.hooksPath .githooks
 
 # Update
 $ git submodule update --recursive --remote
