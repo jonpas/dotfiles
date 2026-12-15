@@ -192,7 +192,7 @@ cmd = "i3-sensible-terminal $SHELL -c 'set -x && sudo pkill sshd-session'"
 
 [[block]]
 block = "custom" # ups
-interval = 1
+interval = 5
 command = "~/.config/i3/status/ups.sh"
 json = true
 

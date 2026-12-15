@@ -1,8 +1,12 @@
 #!/bin/bash
 
-load="$(upsc cyberpower@tyr ups.load)"
-battery="$(upsc cyberpower@tyr battery.charge)"
-upsstatus="$(upsc cyberpower@tyr ups.status)"
+# One upsc call per run: each call is a DNS lookup and a new connection to tyr's NUT server
+vars="$(upsc cyberpower@tyr 2>/dev/null)"
+get() { sed -n "s/^$1: //p" <<< "$vars"; }
+
+load="$(get ups.load)"
+battery="$(get battery.charge)"
+upsstatus="$(get ups.status)"
 
 ups=" "
 state="Idle"
@@ -26,13 +30,13 @@ else
     fi
 
     if [ "$upsstatus" != "OL" ] && [ "$upsstatus" != "OL CHRG" ]; then
-        remaining="$(upsc cyberpower@tyr battery.runtime)"
+        remaining="$(get battery.runtime)"
         ups+=" ($remaining)"
         state="Critical"
     fi
 fi
 
-if [ $load -ge 90 ]; then
+if [ "${load:-0}" -ge 90 ]; then
     state="Critical"
 fi
 
