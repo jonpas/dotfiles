@@ -9,7 +9,7 @@ if pgrep "win-(pci|gvt)" > /dev/null; then
     vm=" "
 fi
 
-if [ $(hostname) = "loki" ]; then
+if [ "$HOSTNAME" = "loki" ]; then
     # GPU Pass-Through
     gpu_drv=$(lspci -s 0c:00.0 -k | awk -F': ' '/Kernel driver in use/{print tolower($2)}')
     aud_drv=$(lspci -s 0c:00.1 -k | awk -F': ' '/Kernel driver in use/{print tolower($2)}')
@@ -22,7 +22,7 @@ if [ $(hostname) = "loki" ]; then
         gpu+="NONE"
         state="Warning"
     fi
-elif [ $(hostname) = "odin" ]; then
+elif [ "$HOSTNAME" = "odin" ]; then
     # GVT-g mediated device
     mdevs=$(ls /sys/bus/mdev/devices/ | wc -l)
     gpu+="$mdevs"

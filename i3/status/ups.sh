@@ -15,7 +15,7 @@ if [ -z "$load" ]; then
     ups+="N/A"
 else
     ups+="${load}%"
-    if [ "$battery" -lt 100 ]; then
+    if [ -n "$battery" ] && [ "$battery" -lt 100 ]; then
         if [ "$battery" -ge 80 ]; then
             ups+="  $battery%"
         elif [ "$battery" -ge 60 ]; then
@@ -29,11 +29,16 @@ else
         fi
     fi
 
-    if [ "$upsstatus" != "OL" ] && [ "$upsstatus" != "OL CHRG" ]; then
-        remaining="$(get battery.runtime)"
-        ups+=" ($remaining)"
-        state="Critical"
-    fi
+    case " $upsstatus " in
+        *" OB "*|*" LB "*) # on battery / low battery
+            remaining="$(get battery.runtime)"
+            ups+=" ($(( ${remaining:-0} / 60 ))m)"
+            state="Critical"
+            ;;
+        *" RB "*|*" OVER "*|*" BYPASS "*) # replace battery / overload / bypass
+            state="Warning"
+            ;;
+    esac
 fi
 
 if [ "${load:-0}" -ge 90 ]; then

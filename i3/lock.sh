@@ -21,7 +21,7 @@ fi
 
 dbus-send /org/freedesktop/ScreenSaver org.freedesktop.ScreenSaver.ActiveChanged
 
-if [ $(hostname) = "odin" ]; then
+if [ "$HOSTNAME" = "odin" ]; then
     light-locker-command -l # LightDM-compatible locker (avoid double lock with LightDM+i3lock, NOT blocking)
 else
     i3lock -i "$rundir/lockscreen.png" --nofork # no fork waits for unlock to continue executing (blocking)

@@ -1,6 +1,6 @@
 #!/bin/bash
 
-if [ $(hostname) = "loki" ]; then
+if [ "$HOSTNAME" = "loki" ]; then
     layout=$1
 
     global="--dpi 96"
@@ -13,7 +13,7 @@ if [ $(hostname) = "loki" ]; then
     s1dp2="x60 0x10"
 
     p2="HDMI-A-0"
-    c2="--mode 2560x1080 --rate 60" # 29" UW 1080p 75 Hz
+    c2="--mode 2560x1080 --rate 60" # 29" UW 1080p 75 Hz (running at 60 Hz to allow GPU clock to drop at idle)
     s2="--mfg GSM" # no serial, only works with ddcutil v2.0.0 with side channel information
     s2hdmi="xF4 0x90 --i2c-source-addr=x50 --noverify"
     s2dp="xF4 0xC0 --i2c-source-addr=x50 --noverify"

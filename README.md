@@ -1,29 +1,18 @@
 dotfiles
 ========
 
-Dotfiles for Arch Linux with i3, vim, rofi, kitty... and VFIO.
+Dotfiles for Arch Linux with i3, nvim, rofi, kitty... and VFIO.
 
-## Programs
-
-### Submodules
-
-- Programs: `lib/`
+## Setup
 
 ```sh
-# Download
-$ git submodule init
-$ git sumbodule update --remote
 $ git config core.hooksPath .githooks
 
-# Update
-$ git submodule update --recursive --remote
 ```
 
-### Vim Plugins
-
-_Using [vim-plug](https://github.com/junegunn/vim-plug) in `.vim/plugged`._
-
-- Errors on first run - vim-plug has to be installed (automatic through `.vimrc`).
+- Editor: [LazyVim](https://www.lazyvim.org/) with automatic plugin installation.
+- File Manager: [Yazi](https://yazi-rs.github.io/) with `yazi/install.sh`.
+- Custom programs: `lib/`
 
 ## Config Locations
 
@@ -41,8 +30,6 @@ _Using [vim-plug](https://github.com/junegunn/vim-plug) in `.vim/plugged`._
     - .urlview
     - .vimrc
     - .xinitrc (~VFIO)
-    - .zprofile (no root)
-    - .zshrc
 ~/.config/
     - dunst*
     - gsimplecal*
@@ -87,7 +74,7 @@ _Using [vim-plug](https://github.com/junegunn/vim-plug) in `.vim/plugged`._
     - ufw/applications.d/*
     - fonts/*
     - fstab(-hostname)
-    - looking-glass.conf (VFIO)
+    - looking-glass-client.ini (VFIO)
     - mkinitcpio.conf (VFIO)
     - sysctl.d/*(-hostname) (SRV)
 None

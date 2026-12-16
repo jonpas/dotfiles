@@ -48,9 +48,9 @@ shopt -s cmdhist
 # Record each line as it gets issued
 #PROMPT_COMMAND='history -a' # ble.sh
 
-# Huge history. Doesn't appear to slow things down, so why not?
-HISTSIZE=500000
-HISTFILESIZE=100000
+# Huge history, but not too huge due to erasedups
+HISTSIZE=1000000
+HISTFILESIZE=1000000
 
 # Avoid duplicate entries
 HISTCONTROL="erasedups:ignoreboth"

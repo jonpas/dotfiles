@@ -1,7 +1,7 @@
 [ -f ~/dotfiles/sensible.bash ] && source ~/dotfiles/sensible.bash
 
 export TERMINAL=kitty
-export EDITOR=vim
+export EDITOR=nvim
 
 if [[ $- == *i* ]]; then
     source /usr/share/blesh/ble.sh --attach=none
@@ -48,10 +48,12 @@ alias vcamrm="sudo modprobe -r v4l2loopback"
 
 alias matlab='matlab -desktop -nosplash -useStartupFolderPref'
 
-export SSH_AUTH_SOCK=~/.bitwarden-ssh-agent.sock
+if [ -z "$SSH_CONNECTION" ] && [ -S ~/.bitwarden-ssh-agent.sock ]; then
+    export SSH_AUTH_SOCK=~/.bitwarden-ssh-agent.sock
+fi
 
 function set_win_title() {
-    echo -ne "\033];$TERMINAL: $(pwd) \007"
+    echo -ne "\033]2;$TERMINAL: $(pwd) \007"
 }
 starship_precmd_user_func="set_win_title"
 
@@ -62,19 +64,17 @@ function setnamep() {
     i3-msg focus parent, title_format "$@", focus child
 }
 
-function __update() {
-    yay "$@" && pkill -RTMIN+4 i3status-rs
+function yay() {
+    command yay "$@" && pkill -RTMIN+4 i3status-rs
 }
-alias yay='__update'
 
-function __dri_prime() {
+function gpu() {
     DRI_PRIME=1 "$@" # PRIME
 }
-alias gpu='__dri_prime'
 alias obs='vk_pro obs'
 
-function __vnc_server() {
-    display=3 # default 1080p display
+function vnc() {
+    display=2 # default 1080p display
     if [ ! -z "$1" ]; then
         display=$1
     fi
@@ -83,24 +83,21 @@ function __vnc_server() {
         3440x1440+0+795
         2560x1080+3440+1080
         1920x1080+3440+0)
-    echo "Starting x1vnc with -clip ${displays[display]}"
+    echo "Starting x11vnc with -clip ${displays[display]}"
     x11vnc -display :0 -localhost -clip ${displays[display]}
 }
-alias vnc='__vnc_server'
 
 # Require virtualenv for pip
 export PIP_REQUIRE_VIRTUALENV=true
-function __pip_global() {
+function pip-global() {
     PIP_REQUIRE_VIRTUALENV=false pip "$@"
 }
-alias pip-global='__pip_global'
 
-function __unlock_keyring() {
-    read -rs "pass?Password: "
+function unlock-keyring() {
+    read -rsp "Password: " pass
     export $(echo -n "$pass" | gnome-keyring-daemon --replace --unlock)
     unset pass
 }
-alias unlock-keyring='__unlock_keyring'
 
 export FZF_DEFAULT_COMMAND='fd --hidden --follow --exclude ".git"' # use with fd instead of find
 
@@ -135,7 +132,7 @@ alias jA3M='cd ~/Work/Arma\ 3/Mods'
 alias jA3T='cd ~/Work/Arma\ 3/Tools'
 alias jIDI='cd ~/Work/IDI'
 
-if [ $(hostname) = "odin" ]; then
+if [ "$HOSTNAME" = "odin" ]; then
     alias vm='sudo ~/dotfiles/vm/win-gvt.sh'
 fi
 

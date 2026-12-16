@@ -17,7 +17,7 @@ if [ -z "$mtype" ]; then
     fi
 elif [ -e /sys/devices/pci0000:00/$pci/mdev_supported_types/$mtype/create ]; then
     if [ -e /sys/bus/mdev/devices/$guid ]; then
-        echo "mdev $guid$ already exists"
+        echo "mdev $guid already exists"
     else
         echo $guid > /sys/devices/pci0000:00/$pci/mdev_supported_types/$mtype/create
     fi

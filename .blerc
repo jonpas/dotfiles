@@ -4,7 +4,6 @@ bleopt color_scheme=base16
 bind 'set completion-ignore-case on'
 
 # Ctrl-e edit line in vim
-VISUAL='vim -X'
 ble-bind -m vi_imap -f 'C-e' 'edit-and-execute-command'
 ble-bind -m vi_nmap -f 'C-e' 'vi-command/edit-and-execute-command'
 

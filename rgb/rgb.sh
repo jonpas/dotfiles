@@ -1,6 +1,6 @@
 #!/bin/bash
 
-if [ $(hostname) = "loki" ]; then
+if [ "$HOSTNAME" = "loki" ]; then
     state=$1
 
     if [ "$state" = "on" ]; then
