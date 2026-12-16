@@ -1,5 +1,4 @@
-HISTSIZE=10000000
-HISTFILESIZE=10000000
+[ -f ~/dotfiles/sensible.bash ] && source ~/dotfiles/sensible.bash
 
 export TERMINAL=kitty
 export EDITOR=vim
