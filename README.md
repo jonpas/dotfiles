@@ -18,7 +18,6 @@ $ git config core.hooksPath .githooks
 
 ```sh
 ~/ && /root/
-    - .vim*
     - .Xresources
     - .bashrc
     - .bash_profile
@@ -28,7 +27,6 @@ $ git config core.hooksPath .githooks
     - .popt
     - .tmux.conf (REMOTE)
     - .urlview
-    - .vimrc
     - .xinitrc (~VFIO)
 ~/.config/
     - dunst*

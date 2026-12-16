@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Neovim
+Comment=Open a text file in terminal Neovim
+Icon=nvim
+Terminal=false
+Exec=i3-sensible-terminal -e "nvim %F"
