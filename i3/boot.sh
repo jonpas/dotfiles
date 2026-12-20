@@ -3,9 +3,6 @@
 # Set monitor configuration (initially)
 . ~/.config/i3/monitor.sh
 
-# Set X11 resources (cursor size) - after xrandr
-xrdb ~/.Xresources
-
 if [ "$HOSTNAME" = "loki" ]; then
     # Set monitor configuration again, delayed to ensure refresh rate gets set correctly
     sleep 3 && . ~/.config/i3/monitor.sh &
