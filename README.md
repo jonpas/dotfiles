@@ -29,6 +29,7 @@ $ git config core.hooksPath .githooks
     - .tmux.conf (REMOTE)
     - .urlview
     - .xinitrc (~VFIO)
+    - .xprofile
 ~/.config/
     - dunst*
     - gsimplecal*

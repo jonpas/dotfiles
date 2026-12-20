@@ -14,6 +14,12 @@ fi
 # Lock on ACPI events (suspend / hibernate / screen blank)
 xss-lock --transfer-sleep-lock -- ~/.config/i3/lock.sh &
 
+# Let programs inhibit the screensaver (video, calls) via org.freedesktop.ScreenSaver
+# Not on odin, where light-locker owns that D-Bus name (needed by lock.sh)
+if [ "$HOSTNAME" = "loki" ]; then
+    ~/dotfiles/lib/inhibit.py &
+fi
+
 # Prepare workspaces
 if [ "$HOSTNAME" = "loki" ]; then
     i3-msg "workspace 0 ; append_layout ~/.config/i3/workspace-0.json"

@@ -11,8 +11,8 @@ fi
 # X11 resources (cursor size), before i3 so i3bar picks them up (display managers do this themselves)
 xrdb -merge ~/.Xresources
 
-# Pass the full environment (PATH etc.) to systemd/D-Bus activated programs (eg. portals)
-dbus-update-activation-environment --systemd --all
+# Shared X session setup (display managers read it themselves)
+[ -f ~/.xprofile ] && . ~/.xprofile
 
 # User programs
 exec i3
