@@ -87,12 +87,6 @@ function vnc() {
     x11vnc -display :0 -localhost -clip ${displays[display]}
 }
 
-# Require virtualenv for pip
-export PIP_REQUIRE_VIRTUALENV=true
-function pip-global() {
-    PIP_REQUIRE_VIRTUALENV=false pip "$@"
-}
-
 function unlock-keyring() {
     read -rsp "Password: " pass
     export $(echo -n "$pass" | gnome-keyring-daemon --replace --unlock)
