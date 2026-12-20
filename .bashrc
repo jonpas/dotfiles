@@ -102,11 +102,11 @@ function unlock-keyring() {
 export FZF_DEFAULT_COMMAND='fd --hidden --follow --exclude ".git"' # use with fd instead of find
 
 if [ -f /usr/share/bash-completion/completions/git ]; then
-    . /usr/share/bash-completion/completions/git
+    source /usr/share/bash-completion/completions/git
 fi
 
 if [ -f /usr/share/bash-completion/completions/gh ]; then
-    . /usr/share/bash-completion/completions/gh
+    source /usr/share/bash-completion/completions/gh
 fi
 
 if [ -f /usr/share/nvm/init-nvm.sh ]; then
@@ -114,23 +114,15 @@ if [ -f /usr/share/nvm/init-nvm.sh ]; then
     alias nvminit='. /usr/share/nvm/init-nvm.sh'
 fi
 
+if [ -f /usr/share/fzf-marks/fzf-marks.bash ]; then
+    source /usr/share/fzf-marks/fzf-marks.bash
+fi
+
 # Disable dotnet telemetry
 export DOTNET_CLI_TELEMETRY_OPTOUT=1
 
 [ -d "$HOME/.cargo/bin" ] && PATH=$PATH:$HOME/.cargo/bin
 PATH=$PATH:~/.local/bin
-
-# Jump to path and synchronization aliases
-__base_school='~/Work/School/FERI-RIT'
-
-alias jL='cd ~/Work/Linux'
-alias jS="cd $__base_school"
-alias jSP="cd $__base_school/Projects/MAG"
-alias jSF="cd $__base_school/Theses/MAG"
-alias jA3='cd ~/Work/Arma\ 3'
-alias jA3M='cd ~/Work/Arma\ 3/Mods'
-alias jA3T='cd ~/Work/Arma\ 3/Tools'
-alias jIDI='cd ~/Work/IDI'
 
 if [ "$HOSTNAME" = "odin" ]; then
     alias vm='sudo ~/dotfiles/vm/win-gvt.sh'
