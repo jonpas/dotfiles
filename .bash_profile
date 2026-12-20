@@ -1,3 +1,6 @@
+# Login environment
+[[ -f ~/.profile ]] && . ~/.profile
+
 # Start WM/DE on correct user (not root, eg. during restore, only on loki as odin uses LightDM)
 if [[ -z $DISPLAY ]] && [[ "$HOSTNAME" = "loki" ]] && [[ "$(whoami)" = "jonpas" ]] && [[ "$(tty)" = "/dev/tty1" ]]; then
     # i3 on X11

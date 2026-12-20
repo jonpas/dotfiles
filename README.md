@@ -21,6 +21,7 @@ $ git config core.hooksPath .githooks
     - .Xresources
     - .bashrc
     - .bash_profile
+    - .profile
     - .blerc*
     - .drirc (GPU)
     - .gtkrc-2.0

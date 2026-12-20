@@ -1,18 +1,16 @@
+# Environment is set in .profile at login
+# Non-interactive shells stop here
+[[ $- != *i* ]] && return
+
+source /usr/share/blesh/ble.sh --attach=none
 [ -f ~/dotfiles/sensible.bash ] && source ~/dotfiles/sensible.bash
+eval "$(starship init bash)"
 
-export TERMINAL=kitty
-export EDITOR=nvim
+# vi-mode
+set -o vi
 
-if [[ $- == *i* ]]; then
-    source /usr/share/blesh/ble.sh --attach=none
-    eval "$(starship init bash)"
-
-    # vi-mode
-    set -o vi
-
-    # Bind fg for switching between vim and terminal (C-z / C-a)
-    bind -x '"\C-a":"fg"'
-fi
+# Bind fg for switching between vim and terminal (C-z / C-a)
+bind -x '"\C-a":"fg"'
 
 alias sudo='sudo ' # check 2nd word for alias as well
 
@@ -47,10 +45,6 @@ alias vcam="sudo modprobe v4l2loopback exclusive_caps=1 card_label='OBS Virtual 
 alias vcamrm="sudo modprobe -r v4l2loopback"
 
 alias matlab='matlab -desktop -nosplash -useStartupFolderPref'
-
-if [ -z "$SSH_CONNECTION" ] && [ -S ~/.bitwarden-ssh-agent.sock ]; then
-    export SSH_AUTH_SOCK=~/.bitwarden-ssh-agent.sock
-fi
 
 function set_win_title() {
     echo -ne "\033]2;$TERMINAL: $(pwd) \007"
@@ -93,8 +87,6 @@ function unlock-keyring() {
     unset pass
 }
 
-export FZF_DEFAULT_COMMAND='fd --hidden --follow --exclude ".git"' # use with fd instead of find
-
 if [ -f /usr/share/bash-completion/completions/git ]; then
     source /usr/share/bash-completion/completions/git
 fi
@@ -111,12 +103,6 @@ fi
 if [ -f /usr/share/fzf-marks/fzf-marks.bash ]; then
     source /usr/share/fzf-marks/fzf-marks.bash
 fi
-
-# Disable dotnet telemetry
-export DOTNET_CLI_TELEMETRY_OPTOUT=1
-
-[ -d "$HOME/.cargo/bin" ] && PATH=$PATH:$HOME/.cargo/bin
-PATH=$PATH:~/.local/bin
 
 if [ "$HOSTNAME" = "odin" ]; then
     alias vm='sudo ~/dotfiles/vm/win-gvt.sh'
