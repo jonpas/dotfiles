@@ -3,8 +3,19 @@
 [[ $- != *i* ]] && return
 
 source /usr/share/blesh/ble.sh --attach=none
-[ -f ~/dotfiles/sensible.bash ] && source ~/dotfiles/sensible.bash
 eval "$(starship init bash)"
+
+# Prevent overwriting files with > (use >| to force)
+set -o noclobber
+
+# History (based on bash-sensible, ble.sh handles completion, key bindings and saving each line)
+shopt -s histappend # append to the history file, don't overwrite it
+shopt -s cmdhist    # save multi-line commands as one entry
+HISTSIZE=1000000    # huge, but not too huge due to erasedups
+HISTFILESIZE=1000000
+HISTCONTROL="erasedups:ignoreboth"              # no duplicates, no lines starting with a space
+HISTIGNORE="&:[ ]*:exit:ls:bg:fg:history:clear" # don't record trivial commands
+HISTTIMEFORMAT='%F %T '                         # ISO 8601 timestamps
 
 # vi-mode
 set -o vi
