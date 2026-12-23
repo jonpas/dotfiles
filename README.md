@@ -21,6 +21,7 @@ $ git config core.hooksPath .githooks
     - .Xresources
     - .bashrc
     - .bash_profile
+    - .profile
     - .blerc*
     - .drirc (GPU)
     - .gtkrc-2.0
@@ -28,6 +29,7 @@ $ git config core.hooksPath .githooks
     - .tmux.conf (REMOTE)
     - .urlview
     - .xinitrc (~VFIO)
+    - .xprofile
 ~/.config/
     - dunst*
     - gsimplecal*

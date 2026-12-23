@@ -3,9 +3,6 @@
 # Set monitor configuration (initially)
 . ~/.config/i3/monitor.sh
 
-# Set X11 resources (cursor size) - after xrandr
-xrdb ~/.Xresources
-
 if [ "$HOSTNAME" = "loki" ]; then
     # Set monitor configuration again, delayed to ensure refresh rate gets set correctly
     sleep 3 && . ~/.config/i3/monitor.sh &
@@ -16,6 +13,12 @@ fi
 
 # Lock on ACPI events (suspend / hibernate / screen blank)
 xss-lock --transfer-sleep-lock -- ~/.config/i3/lock.sh &
+
+# Let programs inhibit the screensaver (video, calls) via org.freedesktop.ScreenSaver
+# Not on odin, where light-locker owns that D-Bus name (needed by lock.sh)
+if [ "$HOSTNAME" = "loki" ]; then
+    ~/dotfiles/lib/inhibit.py &
+fi
 
 # Prepare workspaces
 if [ "$HOSTNAME" = "loki" ]; then

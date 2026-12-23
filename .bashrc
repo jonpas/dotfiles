@@ -1,18 +1,27 @@
-[ -f ~/dotfiles/sensible.bash ] && source ~/dotfiles/sensible.bash
+# Environment is set in .profile at login
+# Non-interactive shells stop here
+[[ $- != *i* ]] && return
 
-export TERMINAL=kitty
-export EDITOR=nvim
+source /usr/share/blesh/ble.sh --attach=none
+eval "$(starship init bash)"
 
-if [[ $- == *i* ]]; then
-    source /usr/share/blesh/ble.sh --attach=none
-    eval "$(starship init bash)"
+# Prevent overwriting files with > (use >| to force)
+set -o noclobber
 
-    # vi-mode
-    set -o vi
+# History (based on bash-sensible, ble.sh handles completion, key bindings and saving each line)
+shopt -s histappend # append to the history file, don't overwrite it
+shopt -s cmdhist    # save multi-line commands as one entry
+HISTSIZE=1000000    # huge, but not too huge due to erasedups
+HISTFILESIZE=1000000
+HISTCONTROL="erasedups:ignoreboth"              # no duplicates, no lines starting with a space
+HISTIGNORE="&:[ ]*:exit:ls:bg:fg:history:clear" # don't record trivial commands
+HISTTIMEFORMAT='%F %T '                         # ISO 8601 timestamps
 
-    # Bind fg for switching between vim and terminal (C-z / C-a)
-    bind -x '"\C-a":"fg"'
-fi
+# vi-mode
+set -o vi
+
+# Bind fg for switching between vim and terminal (C-z / C-a)
+bind -x '"\C-a":"fg"'
 
 alias sudo='sudo ' # check 2nd word for alias as well
 
@@ -47,10 +56,6 @@ alias vcam="sudo modprobe v4l2loopback exclusive_caps=1 card_label='OBS Virtual 
 alias vcamrm="sudo modprobe -r v4l2loopback"
 
 alias matlab='matlab -desktop -nosplash -useStartupFolderPref'
-
-if [ -z "$SSH_CONNECTION" ] && [ -S ~/.bitwarden-ssh-agent.sock ]; then
-    export SSH_AUTH_SOCK=~/.bitwarden-ssh-agent.sock
-fi
 
 function set_win_title() {
     echo -ne "\033]2;$TERMINAL: $(pwd) \007"
@@ -87,26 +92,18 @@ function vnc() {
     x11vnc -display :0 -localhost -clip ${displays[display]}
 }
 
-# Require virtualenv for pip
-export PIP_REQUIRE_VIRTUALENV=true
-function pip-global() {
-    PIP_REQUIRE_VIRTUALENV=false pip "$@"
-}
-
 function unlock-keyring() {
     read -rsp "Password: " pass
     export $(echo -n "$pass" | gnome-keyring-daemon --replace --unlock)
     unset pass
 }
 
-export FZF_DEFAULT_COMMAND='fd --hidden --follow --exclude ".git"' # use with fd instead of find
-
 if [ -f /usr/share/bash-completion/completions/git ]; then
-    . /usr/share/bash-completion/completions/git
+    source /usr/share/bash-completion/completions/git
 fi
 
 if [ -f /usr/share/bash-completion/completions/gh ]; then
-    . /usr/share/bash-completion/completions/gh
+    source /usr/share/bash-completion/completions/gh
 fi
 
 if [ -f /usr/share/nvm/init-nvm.sh ]; then
@@ -114,23 +111,9 @@ if [ -f /usr/share/nvm/init-nvm.sh ]; then
     alias nvminit='. /usr/share/nvm/init-nvm.sh'
 fi
 
-# Disable dotnet telemetry
-export DOTNET_CLI_TELEMETRY_OPTOUT=1
-
-[ -d "$HOME/.cargo/bin" ] && PATH=$PATH:$HOME/.cargo/bin
-PATH=$PATH:~/.local/bin
-
-# Jump to path and synchronization aliases
-__base_school='~/Work/School/FERI-RIT'
-
-alias jL='cd ~/Work/Linux'
-alias jS="cd $__base_school"
-alias jSP="cd $__base_school/Projects/MAG"
-alias jSF="cd $__base_school/Theses/MAG"
-alias jA3='cd ~/Work/Arma\ 3'
-alias jA3M='cd ~/Work/Arma\ 3/Mods'
-alias jA3T='cd ~/Work/Arma\ 3/Tools'
-alias jIDI='cd ~/Work/IDI'
+if [ -f /usr/share/fzf-marks/fzf-marks.bash ]; then
+    source /usr/share/fzf-marks/fzf-marks.bash
+fi
 
 if [ "$HOSTNAME" = "odin" ]; then
     alias vm='sudo ~/dotfiles/vm/win-gvt.sh'

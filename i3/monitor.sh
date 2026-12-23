@@ -3,10 +3,13 @@
 if [ "$HOSTNAME" = "loki" ]; then
     layout=$1
 
+    # ddcutil selects monitors by I2C bus (see `ddcutil detect`), avoiding a slow scan of all
+    # monitors that also makes parallel calls fight over bus locks
+
     global="--dpi 96"
     p1="DisplayPort-0"
     c1="--mode 3440x1440 --rate 144" # 34" UW 1440p 144 Hz
-    s1="--sn 1174021700438" # iiyama GB3466WQSU-B1
+    s1="--bus 7" # iiyama GB3466WQSU-B1 (SN 1174021700438)
     s1hdmi1="x60 0x11"
     s1hdmi2="x60 0x12"
     s1dp1="x60 0x0f"
@@ -14,14 +17,14 @@ if [ "$HOSTNAME" = "loki" ]; then
 
     p2="HDMI-A-0"
     c2="--mode 2560x1080 --rate 60" # 29" UW 1080p 75 Hz (running at 60 Hz to allow GPU clock to drop at idle)
-    s2="--mfg GSM" # no serial, only works with ddcutil v2.0.0 with side channel information
+    s2="--bus 5" # LG (no serial), input switching only works with ddcutil v2.0.0+ with side channel information
     s2hdmi="xF4 0x90 --i2c-source-addr=x50 --noverify"
     s2dp="xF4 0xC0 --i2c-source-addr=x50 --noverify"
     s2usbc="xF4 0xE0 --i2c-source-addr=x50 --noverify"
 
     p3="DVI-D-0"
     c3="--mode 1920x1080 --rate 60" # 24" 1080p 60 Hz
-    s3="--sn 1130751321527" # iiyama ProLite B2483HS
+    s3="--bus 6" # iiyama ProLite B2483HS (SN 1130751321527)
     s3hdmi="x60 0x11"
     s3dvi="x60 0x03"
     s3vga="x60 0x01"

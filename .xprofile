@@ -1,0 +1,4 @@
+# X session setup shared by startx (sourced from .xinitrc) and display managers (LightDM reads it directly)
+
+# Pass the full environment (PATH etc.) to systemd/D-Bus activated programs (eg. portals)
+dbus-update-activation-environment --systemd --all
