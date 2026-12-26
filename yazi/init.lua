@@ -1,5 +1,9 @@
 require("sshfs"):setup()
 
+require("zoxide"):setup {
+  update_db = true
+}
+
 function Linemode:size_and_mtime()
     local time = math.floor(self._file.cha.mtime or 0)
     if time == 0 then

@@ -119,4 +119,5 @@ if [ "$HOSTNAME" = "odin" ]; then
     alias vm='sudo ~/dotfiles/vm/win-gvt.sh'
 fi
 
+eval "$(zoxide init bash)"
 [[ ${BLE_VERSION-} ]] && ble-attach
